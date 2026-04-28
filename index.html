@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לוג-אדריכלים באתונה</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --arch-pink: #D81B60;
+            --arch-pink-light: #FCE4EC;
+            --arch-pink-bg: #FFF1F6;
+            --text-main: #2D3436;
+            --text-muted: #636E72;
+            --card-shadow: 0 10px 30px -5px rgba(216, 27, 96, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Heebo', sans-serif;
+        }
+
+        body {
+            background-color: var(--arch-pink-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', 'Heebo', sans-serif;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--arch-pink-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: var(--arch-pink);
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        header h1 span {
+            color: var(--text-main);
+            border-bottom: 3px solid var(--arch-pink);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid white;
+            margin-bottom: 2rem;
+        }
+
+        /* Forms & Buttons */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid transparent;
+            background: #F8F9FA;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--arch-pink-light);
+            background: white;
+        }
+
+        .btn {
+            cursor: pointer;
+            border: none;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--arch-pink);
+            color: white;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Counter Buttons */
+        .counter-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .counter-btn {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 20px;
+            border: 1px solid #F0F0F0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: right;
+        }
+
+        .counter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(216, 27, 96, 0.08);
+            border-color: var(--arch-pink-light);
+        }
+
+        .counter-btn .label-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .counter-btn .emoji {
+            font-size: 2rem;
+        }
+
+        .counter-btn .val {
+            background: #F8F9FA;
+            min-width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: 900;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            margin-top: 3rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--arch-pink-light);
+            background: white;
+        }
+
+        .leaderboard-item:first-child { border-radius: 20px 20px 0 0; }
+        .leaderboard-item:last-child { border-radius: 0 0 20px 20px; border-bottom: none; }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .rank {
+            width: 2rem;
+            height: 2rem;
+            background: var(--arch-pink-light);
+            color: var(--arch-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+        }
+
+        .score-val {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--arch-pink);
+        }
+
+        /* Toast / Achievement */
+        #achievement-toast {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--arch-pink);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        #achievement-toast.show {
+            top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-top: 1px solid var(--arch-pink-light);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* RTL Specifics */
+        [dir="rtl"] .counter-btn {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="achievement-toast">הישג חדש! 🏆</div>
+
+    <header>
+        <h1>לוג-אדריכלים <span>באתונה</span></h1>
+        <p>"בניין שלא נותח, לא ראוי שיבקרו בו"</p>
+    </header>
+
+    <div class="container">
+        <!-- Screen 1: Login/Startup -->
+        <div id="login-screen" class="screen active">
+            <div class="card">
+                <h2 style="margin-bottom: 1.5rem;">כניסה לסטודיו</h2>
+                <div class="input-group">
+                    <input type="text" id="user-name-input" placeholder="מה השם שלך?">
+                    <button class="btn btn-primary" onclick="handleLogin()">התחלת ניתוח +</button>
+                </div>
+            </div>
+            
+            <div id="existing-users-section">
+                <h3 style="margin-bottom: 1rem; font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px;">סטודנטים קיימים</h3>
+                <div id="users-list" style="display: flex; flex-direction: column; gap: 0.8rem;"></div>
+            </div>
+        </div>
+
+        <!-- Screen 2: Game Board -->
+        <div id="game-screen" class="screen">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <button class="btn btn-secondary" onclick="showScreen('login-screen')" style="background: none; color: var(--text-muted);">← החלפת משתמש</button>
+                <div style="text-align: left;">
+                    <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted);">הניקוד שלך</div>
+                    <div id="current-user-score" style="font-size: 2.5rem; font-weight: 900; color: var(--arch-pink); line-height: 1;">0</div>
+                </div>
+            </div>
+
+            <div id="counters-container" class="counter-grid">
+                <!-- Counters injected here -->
+            </div>
+
+            <!-- Custom Category Form -->
+            <div class="card" style="margin-top: 2rem; background: var(--arch-pink-bg); border: 2px dashed var(--arch-pink-light);">
+                <h4 style="margin-bottom: 1rem; font-size: 0.9rem;">+ הוספת קטגוריה משלך</h4>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="custom-label" placeholder="שורת מחץ אדריכלית..." style="flex: 1;">
+                    <select id="custom-emoji" style="width: auto;">
+                        <option>📝</option><option>📐</option><option>🏢</option><option>🏙️</option><option>🐕</option><option>🎨</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="addCustomCategory()">+</button>
+                </div>
+            </div>
+
+            <!-- Penalty -->
+            <div class="counter-btn" onclick="addPenalty()" style="margin-top: 1rem; border: 2px dashed #FFCDD2; background: #FFEBEE;">
+                <div class="label-box">
+                    <span class="emoji">🇯🇵</span>
+                    <div>
+                        <div style="font-weight: 700; color: #C62828;">"זה מזכיר לי את יפן"</div>
+                        <div style="font-size: 0.6rem; color: #EF5350; font-weight: 900;">קנס תרבותי 1-</div>
+                    </div>
+                </div>
+                <div id="penalty-val" class="val" style="color: #C62828;">0</div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard card" style="padding: 0; overflow: hidden; margin-top: 3rem;">
+                <div style="background: var(--arch-pink); color: white; padding: 1.5rem; font-weight: 700;">לוח תוצאות</div>
+                <div id="leaderboard-list"></div>
+            </div>
+
+            <button onclick="resetCurrentProgress()" style="width: 100%; background: none; border: none; color: #BDBDBD; margin-top: 2rem; cursor: pointer; font-size: 0.8rem;">איפוס ההתקדמות שלי</button>
+        </div>
+    </div>
+
+    <footer>
+        <div>מיושר בהתאם לפרופורציות</div>
+        <div>אתונה 2026 / כרך א׳</div>
+    </footer>
+
+    <script>
+        // --- DATA & STATE ---
+        const DEFAULT_CATEGORIES = [
+            { id: 'columns', label: 'ראיתי עמוד יווני קלאסי', emoji: '🏛️' },
+            { id: 'overAnalyze', label: 'ניתוח-יתר של בניין במקום פשוט ליהנות', emoji: '📐' },
+            { id: 'proportions', label: 'הערה על פרופורציות', emoji: '📏' },
+            { id: 'connections', label: 'זיהיתי פרט חיבור מעניין', emoji: '🧱' },
+            { id: 'lightShadow', label: 'דיברתי על אור וצל', emoji: '☀️' },
+            { id: 'furniture', label: 'צילמתי רהיט במקום את הנוף', emoji: '🪑' },
+            { id: 'dachshund', label: 'ראיתי כלב נקניקייה', emoji: '🌭' }
+        ];
+
+        let users = JSON.parse(localStorage.getItem('athens_users_v4') || '[]');
+        let customCategories = JSON.parse(localStorage.getItem('athens_cats_v4') || '[]');
+        let currentUserId = null;
+
+        // --- CORE FUNCTIONS ---
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            if (screenId === 'login-screen') renderUsersList();
+            if (screenId === 'game-screen') renderGame();
+        }
+
+        function handleLogin() {
+            const nameInput = document.getElementById('user-name-input');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            const newUser = {
+                id: Date.now().toString(),
+                name: name,
+                counts: {},
+                penaltyCount: 0,
+                totalScore: 0
+            };
+
+            users.push(newUser);
+            currentUserId = newUser.id;
+            nameInput.value = '';
+            save();
+            renderGame();
+            showScreen('game-screen');
+        }
+
+        function selectUser(id) {
+            currentUserId = id;
+            showScreen('game-screen');
+        }
+
+        function increment(catId) {
+            const user = users.find(u => u.id === currentUserId);
+            if (!user) return;
+
+            user.counts[catId] = (user.counts[catId] || 0) + 1;
+            
+            if (user.counts[catId] === 10) {
+                const label = [...DEFAULT_CATEGORIES, ...customCategories].find(c => c.id === catId).label;
+                triggerAchievement(`חוקר אמיתי! 10 ב"${label}"`);
+            }
+
+            calculateUserScore(user);
+            save();
+            renderGame();
+        }
+
+        function addPenalty() {
+            const user = users.find(u => u.id === currentUserId);
+            if (!user) return;
+            user.penaltyCount++;
+            calculateUserScore(user);
+            save();
+            renderGame();
+        }
+
+        function addCustomCategory() {
+            const labelInput = document.getElementById('custom-label');
+            const emojiInput = document.getElementById('custom-emoji');
+            const label = labelInput.value.trim();
+            if (!label) return;
+
+            const newCat = {
+                id: 'custom_' + Date.now(),
+                label: label,
+                emoji: emojiInput.value,
+                isCustom: true
+            };
+
+            customCategories.push(newCat);
+            labelInput.value = '';
+            save();
+            renderGame();
+        }
+
+        function calculateUserScore(user) {
+            let sum = Object.values(user.counts).reduce((a, b) => a + b, 0);
+            user.totalScore = sum - user.penaltyCount;
+        }
+
+        function save() {
+            localStorage.setItem('athens_users_v4', JSON.stringify(users));
+            localStorage.setItem('athens_cats_v4', JSON.stringify(customCategories));
+        }
+
+        function triggerAchievement(msg) {
+            const toast = document.getElementById('achievement-toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        function resetCurrentProgress() {
+            if (confirm('בטוח שרוצה לאפס?')) {
+                const user = users.find(u => u.id === currentUserId);
+                user.counts = {};
+                user.penaltyCount = 0;
+                user.totalScore = 0;
+                save();
+                renderGame();
+            }
+        }
+
+        // --- RENDERERS ---
+
+        function renderUsersList() {
+            const list = document.getElementById('users-list');
+            list.innerHTML = '';
+            users.forEach(u => {
+                const div = document.createElement('div');
+                div.className = 'counter-btn';
+                div.style.padding = '1rem';
+                div.onclick = () => selectUser(u.id);
+                div.innerHTML = `
+                    <div class="label-box">
+                        <div class="rank" style="background:#f0f0f0; color:#888;">👤</div>
+                        <span style="font-weight:700;">${u.name}</span>
+                    </div>
+                    <div class="score-val" style="font-size:1.1rem; opacity:0.5;">${u.totalScore}</div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function renderGame() {
+            const user = users.find(u => u.id === currentUserId);
+            if (!user) return;
+
+            document.getElementById('current-user-score').innerText = user.totalScore;
+            document.getElementById('penalty-val').innerText = user.penaltyCount;
+
+            const container = document.getElementById('counters-container');
+            container.innerHTML = '';
+
+            const allCats = [...DEFAULT_CATEGORIES, ...customCategories];
+            allCats.forEach(cat => {
+                const count = user.counts[cat.id] || 0;
+                const div = document.createElement('div');
+                div.className = 'counter-btn';
+                div.onclick = () => increment(cat.id);
+                div.innerHTML = `
+                    <div class="label-box">
+                        <span class="emoji">${cat.emoji}</span>
+                        <div style="font-weight:700;">${cat.label}</div>
+                    </div>
+                    <div class="val">${count}</div>
+                `;
+                container.appendChild(div);
+            });
+
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const list = document.getElementById('leaderboard-list');
+            list.innerHTML = '';
+            const sorted = [...users].sort((a,b) => b.totalScore - a.totalScore);
+            
+            sorted.forEach((u, i) => {
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item';
+                if (u.id === currentUserId) item.style.background = 'var(--arch-pink-bg)';
+                
+                item.innerHTML = `
+                    <div class="user-info">
+                        <div class="rank" style="${i === 0 ? 'background:#FFD700; color:white;' : ''}">${i+1}</div>
+                        <div style="text-align:right;">
+                            <div style="font-weight:700;">${u.name} ${u.id === currentUserId ? '(את/ה)' : ''}</div>
+                        </div>
+                    </div>
+                    <div style="text-align:left;">
+                        <div class="score-val">${u.totalScore}</div>
+                        ${u.penaltyCount > 0 ? `<div style="font-size:0.6rem; color:#EF5350;">${u.penaltyCount}- נ'</div>` : ''}
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Init
+        window.onload = renderUsersList;
+    </script>
+</body>
+</html>

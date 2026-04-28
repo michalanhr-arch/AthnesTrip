@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Heebo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Heebo", sans-serif;
+  
+  --color-arch-pink: #D81B60;
+  --color-soft-rose: #FCE4EC;
+  --color-bg-pink: #FFF1F6;
+}
+
+body {
+  background-color: var(--color-bg-pink);
+  color: #2D3436;
+}
